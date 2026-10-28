@@ -32,3 +32,31 @@ it('throws when the subject has no valid entity id', function (string $subject) 
     'missing id' => ['contactId'],
     'numeric id deeper in path' => ['foo/bar/77060'],
 ])->throws(InvalidMockingbirdWebhook::class);
+
+it('names the payload key of a missing field', function (string $key) {
+    $payload = webhookPayload('contactId/74806');
+    unset($payload[$key]);
+
+    expect(fn () => MockingbirdWebhookData::fromPayload($payload))->toThrow(
+        InvalidMockingbirdWebhook::class,
+        sprintf('Mockingbird webhook is missing required field "%s".', $key)
+    );
+})->with(['type', 'specversion', 'subject', 'id', 'time']);
+
+it('includes the invalid subject in the error message', function () {
+    MockingbirdWebhookData::fromPayload(webhookPayload('contactId/abc'));
+})->throws(
+    InvalidMockingbirdWebhook::class,
+    'Mockingbird webhook field "subject" must be of type "path containing a UUID or numeric id", got "contactId/abc".'
+);
+
+it('includes the invalid time in the error message', function () {
+    MockingbirdWebhookData::fromPayload([...webhookPayload('contactId/74806'), 'time' => 'not-a-date']);
+})->throws(
+    InvalidMockingbirdWebhook::class,
+    'Mockingbird webhook field "time" must be of type "ISO-8601 datetime", got "not-a-date".'
+);
+
+it('shows the type for non-string invalid values', function () {
+    throw InvalidMockingbirdWebhook::invalidFieldType('data', 'object', 42);
+})->throws(InvalidMockingbirdWebhook::class, 'Mockingbird webhook field "data" must be of type "object", got int.');

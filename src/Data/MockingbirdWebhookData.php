@@ -34,11 +34,11 @@ final readonly class MockingbirdWebhookData
         $occurredAt = $payload['time'] ?? null;
 
         if (! is_string($eventType) || $eventType === '') {
-            throw InvalidMockingbirdWebhook::missingField('eventType');
+            throw InvalidMockingbirdWebhook::missingField('type');
         }
 
         if (! is_string($specVersion) || $specVersion === '') {
-            throw InvalidMockingbirdWebhook::missingField('specVersion');
+            throw InvalidMockingbirdWebhook::missingField('specversion');
         }
 
         if (! is_string($subject) || $subject === '') {
@@ -48,18 +48,18 @@ final readonly class MockingbirdWebhookData
         $entityId = self::extractEntityId($subject);
 
         if (! is_string($deliveryId) || $deliveryId === '') {
-            throw InvalidMockingbirdWebhook::missingField('deliveryId');
+            throw InvalidMockingbirdWebhook::missingField('id');
         }
 
         if (! is_string($occurredAt) || $occurredAt === '') {
-            throw InvalidMockingbirdWebhook::missingField('occurredAt');
+            throw InvalidMockingbirdWebhook::missingField('time');
         }
 
         try {
             $occurredAt = CarbonImmutable::parse($occurredAt);
         } catch (\Throwable) {
             throw InvalidMockingbirdWebhook::invalidFieldType(
-                'occurredAt',
+                'time',
                 'ISO-8601 datetime',
                 $occurredAt
             );
