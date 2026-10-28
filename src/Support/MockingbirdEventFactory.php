@@ -7,6 +7,7 @@ use Wernersoderstrom\MockingbirdWebhookClient\Contracts\MockingbirdWebhookEvent;
 use Wernersoderstrom\MockingbirdWebhookClient\Data\MockingbirdWebhookData;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\AssetUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\ContactUpdated;
+use Wernersoderstrom\MockingbirdWebhookClient\Events\DistributionRulesUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionContributorsUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionPriceUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionTextsUpdated;
@@ -34,6 +35,7 @@ final class MockingbirdEventFactory
         'product.price.changed.v1' => EditionPriceUpdated::class,
         'product.texts.changed.v1' => EditionTextsUpdated::class,
         'product.timeplan.changed.v1' => PrintTimePlanUpdated::class,
+        'distributionrules.changed.v1' => DistributionRulesUpdated::class,
     ];
 
     public function __construct(private readonly Container $container) {}
