@@ -26,15 +26,21 @@ class MockingbirdWebhookClientServiceProvider extends PackageServiceProvider
 
     private function registerWebhookConfiguration(): void
     {
+        $configs = config('webhook-client.configs', []);
+
+        if (! is_array($configs)) {
+            $configs = [];
+        }
+
         // Drop unconfigured entries, such as Spatie's placeholder "default" config,
         // because Spatie validates every config on each request and they would throw
-        $configs = collect(config('webhook-client.configs', []))
-            ->filter(fn (array $config): bool => ! empty($config['process_webhook_job']))
-            ->values()
-            ->all();
+        $configs = array_values(array_filter(
+            $configs,
+            fn (mixed $config): bool => is_array($config) && ! empty($config['process_webhook_job'])
+        ));
 
         // Respect an app-defined "mockingbird" config instead of overriding it
-        if (collect($configs)->contains('name', 'mockingbird')) {
+        if (in_array('mockingbird', array_column($configs, 'name'), true)) {
             config()->set('webhook-client.configs', $configs);
 
             return;

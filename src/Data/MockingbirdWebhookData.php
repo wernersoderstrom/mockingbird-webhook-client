@@ -10,6 +10,9 @@ use Wernersoderstrom\MockingbirdWebhookClient\Exceptions\InvalidMockingbirdWebho
 
 final readonly class MockingbirdWebhookData
 {
+    /**
+     * @param  array<string, mixed>  $payload
+     */
     public function __construct(
         public string $eventType,
         public string $specVersion,
@@ -19,6 +22,9 @@ final readonly class MockingbirdWebhookData
         public array $payload,
     ) {}
 
+    /**
+     * @param  array<string, mixed>  $payload
+     */
     public static function fromPayload(array $payload): self
     {
         $eventType = $payload['type'] ?? null;

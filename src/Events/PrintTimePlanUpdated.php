@@ -26,13 +26,7 @@ final class PrintTimePlanUpdated implements MockingbirdWebhookEvent
 
     public function editionId(): string
     {
-        preg_match(
-            '/([0-9a-f\-]{36})/',
-            $this->data->entityId,
-            $matches
-        );
-
-        return $matches[1];
+        return $this->data->entityId;
     }
 
     public function printNumber(): int
