@@ -41,14 +41,6 @@ final readonly class MockingbirdWebhookData
 
         $entityId = self::extractEntityId($subject);
 
-        if (! Str::isUuid($entityId)) {
-            throw InvalidMockingbirdWebhook::invalidFieldType(
-                'subject',
-                'UUID',
-                $entityId
-            );
-        }
-
         if (! is_string($deliveryId) || $deliveryId === '') {
             throw InvalidMockingbirdWebhook::missingField('deliveryId');
         }
@@ -90,9 +82,14 @@ final readonly class MockingbirdWebhookData
             }
         }
 
+        // Some entities, such as contacts, use numeric ids (e.g. "contactId/77060")
+        if (count($segments) === 2 && ctype_digit($segments[1])) {
+            return $segments[1];
+        }
+
         throw InvalidMockingbirdWebhook::invalidFieldType(
             'subject',
-            'path containing a UUID',
+            'path containing a UUID or numeric id',
             $subject
         );
     }

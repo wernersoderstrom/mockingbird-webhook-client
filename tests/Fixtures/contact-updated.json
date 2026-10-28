@@ -1,0 +1,25 @@
+{
+  "specversion": "1.0",
+  "type": "contact.changed.v1",
+  "source": "https://prodwsoy-webhook-app.azurewebsites.net/contact",
+  "id": "7b076a96-c240-40cc-acd0-75acb6965912",
+  "subject": "contactId/74806",
+  "time": "2026-10-28T11:39:56.3707654Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "Id": "74806",
+    "ContactIdLegacy": 74806,
+    "ContactId": "8a140b03-44d7-ef11-88f8-000d3a2b697f",
+    "ErpSupplierId": null,
+    "FirstName": "Éditions Marie Claire",
+    "LastName": null,
+    "Person": {
+      "FirstName": "Éditions Marie Claire",
+      "LastName": null,
+      "PhoneNumber": null,
+      "MobileNumber": null,
+      "Email": null
+    },
+    "Addresses": []
+  }
+}
