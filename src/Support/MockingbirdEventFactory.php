@@ -40,6 +40,11 @@ final class MockingbirdEventFactory
 
     public function __construct(private readonly Container $container) {}
 
+    public function supports(string $eventType): bool
+    {
+        return array_key_exists($eventType, self::EVENT_MAP);
+    }
+
     public function make(MockingbirdWebhookData $data): MockingbirdWebhookEvent
     {
         $eventClass = self::EVENT_MAP[$data->eventType] ?? throw UnsupportedMockingbirdEvent::forType($data->eventType);

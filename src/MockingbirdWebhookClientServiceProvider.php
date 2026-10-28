@@ -6,10 +6,10 @@ use Illuminate\Support\Facades\Route;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Spatie\WebhookClient\Models\WebhookCall;
-use Spatie\WebhookClient\WebhookProfile\ProcessEverythingWebhookProfile;
 use Spatie\WebhookClient\WebhookResponse\DefaultRespondsTo;
 use Wernersoderstrom\MockingbirdWebhookClient\Jobs\ProcessMockingbirdWebhookJob;
 use Wernersoderstrom\MockingbirdWebhookClient\SignatureValidators\NoSignatureValidator;
+use Wernersoderstrom\MockingbirdWebhookClient\WebhookProfiles\MockingbirdWebhookProfile;
 
 class MockingbirdWebhookClientServiceProvider extends PackageServiceProvider
 {
@@ -51,7 +51,7 @@ class MockingbirdWebhookClientServiceProvider extends PackageServiceProvider
             'signing_secret' => '',
             'signature_header_name' => 'X-Mockingbird-Signature',
             'signature_validator' => NoSignatureValidator::class,
-            'webhook_profile' => ProcessEverythingWebhookProfile::class,
+            'webhook_profile' => MockingbirdWebhookProfile::class,
             'webhook_response' => DefaultRespondsTo::class,
             'webhook_model' => WebhookCall::class,
             'store_headers' => [],
