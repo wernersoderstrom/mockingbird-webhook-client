@@ -26,20 +26,34 @@ class MockingbirdWebhookClientServiceProvider extends PackageServiceProvider
 
     private function registerWebhookConfiguration(): void
     {
-        config()->set('webhook-client.configs', [
-            [
-                'name' => 'mockingbird',
-                'signing_secret' => '',
-                'signature_header_name' => 'X-Mockingbird-Signature',
-                'signature_validator' => NoSignatureValidator::class,
-                'webhook_profile' => ProcessEverythingWebhookProfile::class,
-                'webhook_response' => DefaultRespondsTo::class,
-                'webhook_model' => WebhookCall::class,
-                'store_headers' => [],
-                'store_attachments' => false,
-                'process_webhook_job' => ProcessMockingbirdWebhookJob::class,
-            ],
-        ]);
+        // Drop unconfigured entries, such as Spatie's placeholder "default" config,
+        // because Spatie validates every config on each request and they would throw
+        $configs = collect(config('webhook-client.configs', []))
+            ->filter(fn (array $config): bool => ! empty($config['process_webhook_job']))
+            ->values()
+            ->all();
+
+        // Respect an app-defined "mockingbird" config instead of overriding it
+        if (collect($configs)->contains('name', 'mockingbird')) {
+            config()->set('webhook-client.configs', $configs);
+
+            return;
+        }
+
+        $configs[] = [
+            'name' => 'mockingbird',
+            'signing_secret' => '',
+            'signature_header_name' => 'X-Mockingbird-Signature',
+            'signature_validator' => NoSignatureValidator::class,
+            'webhook_profile' => ProcessEverythingWebhookProfile::class,
+            'webhook_response' => DefaultRespondsTo::class,
+            'webhook_model' => WebhookCall::class,
+            'store_headers' => [],
+            'store_attachments' => false,
+            'process_webhook_job' => ProcessMockingbirdWebhookJob::class,
+        ];
+
+        config()->set('webhook-client.configs', $configs);
     }
 
     private function registerWebhookRoute(): void
