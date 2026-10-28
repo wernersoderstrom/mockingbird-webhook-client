@@ -5,12 +5,14 @@ namespace Wernersoderstrom\MockingbirdWebhookClient\Events;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 use InvalidArgumentException;
+use Wernersoderstrom\MockingbirdWebhookClient\Concerns\HasGtin;
 use Wernersoderstrom\MockingbirdWebhookClient\Contracts\MockingbirdWebhookEvent;
 use Wernersoderstrom\MockingbirdWebhookClient\Data\MockingbirdWebhookData;
 
 final class PrintTimePlanUpdated implements MockingbirdWebhookEvent
 {
     use Dispatchable;
+    use HasGtin;
     use SerializesModels;
 
     public function __construct(
@@ -59,15 +61,5 @@ final class PrintTimePlanUpdated implements MockingbirdWebhookEvent
         }
 
         return (int) $matches[1];
-    }
-
-    public function gtin(): ?int
-    {
-        // Return GTIN if exists
-        if (array_key_exists('Ean', $this->data->payload['data']) && ! empty($this->data->payload['data']['Ean'])) {
-            return intval($this->data->payload['data']['Ean']);
-        }
-
-        return null;
     }
 }
