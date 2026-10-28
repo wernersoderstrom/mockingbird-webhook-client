@@ -31,19 +31,16 @@
         "pestphp/pest-plugin-laravel": "^4.0",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-deprecation-rules": "^2.0",
-        "phpstan/phpstan-phpunit": "^2.0",
-        "spatie/laravel-ray": "^1.35"
+        "phpstan/phpstan-phpunit": "^2.0"
     },
     "autoload": {
         "psr-4": {
-            "Wernersoderstrom\\MockingbirdWebhookClient\\": "src/",
-            "Wernersoderstrom\\MockingbirdWebhookClient\\Database\\Factories\\": "database/factories/"
+            "Wernersoderstrom\\MockingbirdWebhookClient\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Wernersoderstrom\\MockingbirdWebhookClient\\Tests\\": "tests/",
-            "Workbench\\App\\": "workbench/app/"
+            "Wernersoderstrom\\MockingbirdWebhookClient\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -70,10 +67,7 @@
         "laravel": {
             "providers": [
                 "Wernersoderstrom\\MockingbirdWebhookClient\\MockingbirdWebhookClientServiceProvider"
-            ],
-            "aliases": {
-                "MockingbirdWebhookClient": "Wernersoderstrom\\MockingbirdWebhookClient\\Facades\\MockingbirdWebhookClient"
-            }
+            ]
         }
     },
     "minimum-stability": "dev",
