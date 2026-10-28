@@ -2,27 +2,12 @@
 
 namespace Wernersoderstrom\MockingbirdWebhookClient\Events;
 
-use Illuminate\Foundation\Events\Dispatchable;
-use Illuminate\Queue\SerializesModels;
 use InvalidArgumentException;
 use Wernersoderstrom\MockingbirdWebhookClient\Concerns\HasGtin;
-use Wernersoderstrom\MockingbirdWebhookClient\Contracts\MockingbirdWebhookEvent;
-use Wernersoderstrom\MockingbirdWebhookClient\Data\MockingbirdWebhookData;
 
-final class PrintTimePlanUpdated implements MockingbirdWebhookEvent
+final class PrintTimePlanUpdated extends MockingbirdEvent
 {
-    use Dispatchable;
     use HasGtin;
-    use SerializesModels;
-
-    public function __construct(
-        public readonly MockingbirdWebhookData $data
-    ) {}
-
-    public function webhook(): MockingbirdWebhookData
-    {
-        return $this->data;
-    }
 
     public function editionId(): string
     {
