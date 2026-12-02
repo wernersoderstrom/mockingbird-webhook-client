@@ -9,6 +9,7 @@ use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionPriceUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionTextsUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\PrintTimePlanUpdated;
+use Wernersoderstrom\MockingbirdWebhookClient\Events\PurchaseOrderUpdated;
 
 it('edition event returns the edition id', function () {
     $data = new MockingbirdWebhookData(
@@ -174,4 +175,44 @@ it('returns the edition gtin if exists', function () {
 
     expect($event->webhook())
         ->toBe($data);
+});
+
+it('purchase order event returns the purchase order id, gtin and print number', function () {
+    $data = MockingbirdWebhookData::fromPayload([
+        'specversion' => '1.0',
+        'type' => 'purchaseorder.changed.v1',
+        'id' => '482b308a-56eb-49ae-8630-82803fd60a7c',
+        'subject' => 'purchaseorderid/8a4cfec2-b221-4ff9-be01-10388c4e51fe',
+        'time' => '2026-12-02T10:50:04.4645574Z',
+        'data' => [
+            'Product' => [
+                'Id' => 'c1b4a981-8b4e-43b6-f760-08deaea4e757',
+                'Ean' => '9789510534434',
+            ],
+            'PrintNumber' => 1,
+        ],
+    ]);
+
+    $event = new PurchaseOrderUpdated($data);
+
+    expect($event->purchaseOrderId())->toBe('8a4cfec2-b221-4ff9-be01-10388c4e51fe');
+    expect($event->gtin())->toBe(9789510534434);
+    expect($event->printNumber())->toBe(1);
+
+    expect($event->webhook())
+        ->toBe($data);
+});
+
+it('purchase order event returns null gtin and print number when missing', function () {
+    $event = new PurchaseOrderUpdated(new MockingbirdWebhookData(
+        eventType: 'purchaseorder.changed.v1',
+        specVersion: '1.0',
+        entityId: '8a4cfec2-b221-4ff9-be01-10388c4e51fe',
+        deliveryId: '482b308a-56eb-49ae-8630-82803fd60a7c',
+        occurredAt: now()->toImmutable(),
+        payload: ['data' => ['Product' => ['Ean' => null]]],
+    ));
+
+    expect($event->gtin())->toBeNull();
+    expect($event->printNumber())->toBeNull();
 });

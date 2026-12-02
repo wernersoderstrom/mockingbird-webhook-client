@@ -71,6 +71,7 @@ Mockingbird event types are mapped to Laravel events.
 - EditionPriceUpdated
 - EditionTextsUpdated
 - PrintTimePlanUpdated
+- PurchaseOrderUpdated
 
 ---
 

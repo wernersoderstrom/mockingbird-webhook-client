@@ -13,6 +13,7 @@ use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionPriceUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionTextsUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\EditionUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Events\PrintTimePlanUpdated;
+use Wernersoderstrom\MockingbirdWebhookClient\Events\PurchaseOrderUpdated;
 use Wernersoderstrom\MockingbirdWebhookClient\Exceptions\UnsupportedMockingbirdEvent;
 
 final class MockingbirdEventFactory
@@ -36,6 +37,7 @@ final class MockingbirdEventFactory
         'product.texts.changed.v1' => EditionTextsUpdated::class,
         'product.timeplan.changed.v1' => PrintTimePlanUpdated::class,
         'distributionrules.changed.v1' => DistributionRulesUpdated::class,
+        'purchaseorder.changed.v1' => PurchaseOrderUpdated::class,
     ];
 
     public function __construct(private readonly Container $container) {}
